@@ -29,7 +29,9 @@ class LLMService:
 
         #store the pdf so the model can answer
         chroma.store_pdf_in_chroma("Profile.pdf")
-        
+
+        #store the cv too
+        chroma.store_pdf_in_chroma("cv.pdf")
         config = types.GenerateContentConfig(
             system_instruction=system_instruction,
             tools=[tool.save_emails_schema],
