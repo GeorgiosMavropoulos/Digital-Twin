@@ -1,4 +1,4 @@
-import os
+
 from google import genai
 from google.genai import types
 from dotenv import load_dotenv
@@ -122,10 +122,12 @@ class LLMService:
             #raise an error if question is not a valid string or is empty
             if not isinstance(question,str):
                 logger.exception("User didn't provide a valid question")
-                return "Please provide a valid question (string)"
+                yield "Please provide a valid question (string)"
+                return
             if not question.strip():
                 logger.exception("User added an empty string with whitespaces")
-                return "Question must be a valid string"
+                yield "Question must be a valid string"
+                return
             relevant_context = chroma.retrieve_from_chroma(question)
             
             prompt = prompt_.digital_twin_prompt(
@@ -184,7 +186,7 @@ class LLMService:
 
         except Exception as e:
             logger.exception(f"Chat handler failed: {e}")
-            yield  "An internal error occurred. Please try again."
+            yield  f"An internal error occurred. Please try again."
 
 
 
