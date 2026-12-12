@@ -132,6 +132,7 @@ class LLMService:
             
             prompt = prompt_.digital_twin_prompt(
                 profile_text=relevant_context,
+                cv="",
                 question=question,
             )
 
